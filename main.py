@@ -113,12 +113,22 @@ class XGateGame:
         pygame.display.set_caption("XGate")
         self.clock = pygame.time.Clock()
 
-        # Fonts
-        self.font_title = pygame.font.SysFont("Arial", 72, bold=True)
-        self.font_large = pygame.font.SysFont("Arial", 42, bold=True)
-        self.font_medium = pygame.font.SysFont("Arial", 28)
-        self.font_small = pygame.font.SysFont("Arial", 20)
-        self.font_tiny = pygame.font.SysFont("Arial", 16)
+        # Fonts - try multiple fallbacks for cross-platform support
+        def get_font(size, bold=False):
+            for name in ["Arial", "DejaVu Sans", "FreeSans", "Liberation Sans", None]:
+                try:
+                    f = pygame.font.SysFont(name, size, bold=bold)
+                    if f:
+                        return f
+                except Exception:
+                    continue
+            return pygame.font.Font(None, size)
+
+        self.font_title = get_font(72, bold=True)
+        self.font_large = get_font(42, bold=True)
+        self.font_medium = get_font(28)
+        self.font_small = get_font(20)
+        self.font_tiny = get_font(16)
 
         # State
         self.state = "menu"  # menu, settings, playing, paused, game_over, level_complete, win
