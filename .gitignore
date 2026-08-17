@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.xgate_saves/
+.xgate_settings.json
+*.deb
+.DS_Store
+Thumbs.db
+*.egg-info/
+dist/
+build/
+.eggs/
